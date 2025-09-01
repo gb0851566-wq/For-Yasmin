@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para a minha amada Yasmin ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilo da página */
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(to right, #ffdde1, #ffafbd);
+            color: #4a4a4a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            margin: 0;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            max-width: 500px;
+            width: 90%;
+            animation: fadeIn 2s ease-in-out;
+            position: relative;
+            /* Adicionado para permitir rolagem dentro do container se o conteúdo for muito grande */
+            max-height: 90vh; /* Limita a altura do container para que ele não ocupe 100% da tela */
+            overflow-y: auto; /* Adiciona barra de rolagem vertical apenas se necessário */
+            box-sizing: border-box; /* Garante que padding não aumente o tamanho total */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #e91e63;
+            font-size: 3.5em;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .assinatura {
+            font-size: 1.2em;
+            font-style: italic;
+            color: #888;
+            margin-bottom: 25px;
+        }
+
+        p {
+            font-size: 1.6em;
+            line-height: 1.8;
+            color: #d81b60;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            color: #d81b60;
+            margin-bottom: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        h2:hover {
+            color: #ff4081;
+        }
+
+        ul {
+            list-style-type: '💖 ';
+            text-align: left;
+            padding-left: 20px;
+            margin-top: 20px;
+            opacity: 0;
+            max-height: 0; /* Começa com altura zero */
+            overflow: hidden; /* Esconde o excesso */
+            transition: opacity 1.5s ease-in-out, max-height 1.5s ease-in-out; /* Transição para altura máxima */
+        }
+        
+        ul.visible {
+            opacity: 1;
+            max-height: 500px; /* Altura máxima para mostrar a lista, ajuste se precisar de mais */
+        }
+
+        li {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            color: #d81b60;
+        }
+
+        /* Corações flutuantes de fundo */
+        .heart {
+            position: absolute;
+            background-color: rgba(255, 64, 129, 0.3);
+            transform: rotate(-45deg);
+            animation: floatHeart 10s infinite ease-in-out;
+            pointer-events: none;
+        }
+        .heart::before, .heart::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: inherit;
+            border-radius: 50%;
+        }
+        .heart::before { top: -50%; left: 0; }
+        .heart::after { top: 0; left: 50%; }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(0) scale(1) rotate(-45deg); opacity: 0.8; }
+            50% { transform: translateY(-50px) scale(1.1) rotate(-40deg); opacity: 1; }
+            100% { transform: translateY(0) scale(1) rotate(-45deg); opacity: 0.8; }
+        }
+
+        .heart:nth-child(1) { width: 30px; height: 30px; top: 10%; left: 15%; animation-delay: 0s; }
+        .heart:nth-child(2) { width: 20px; height: 20px; top: 30%; left: 80%; animation-delay: 2s; background-color: rgba(255, 100, 150, 0.2); }
+        .heart:nth-child(3) { width: 40px; height: 40px; top: 60%; left: 30%; animation-delay: 4s; }
+        .heart:nth-child(4) { width: 25px; height: 25px; top: 80%; left: 60%; animation-delay: 6s; background-color: rgba(255, 100, 150, 0.2); }
+        .heart:nth-child(5) { width: 35px; height: 35px; top: 20%; left: 50%; animation-delay: 8s; }
+    </style>
+</head>
+<body>
+
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+
+    <div class="container">
+        <h1>Para a minha Yasmin!</h1>
+        <div class="assinatura">Feito com carinho pelo seu amado Gustavo</div>
+        <p>Yasmin, eu te amo!</p>
+        <h2 id="tituloMotivos">Motivos pelos quais eu te amo:</h2>
+        <ul id="listaMotivos">
+            <li>Você é única</li>
+            <li>Você é uma pessoa maravilhosa e incrível de coração bom e puro</li>
+            <li>Você é adorável e doce, e me traz paz e conforto</li>
+            <li>Amo te admirar, isso me faz lembrar que eu tenho tanta sorte na vida</li>
+            <li>Adoro sua companhia, ser seu parceiro de vida é um privilégio para mim</li>
+        </ul>
+    </div>
+
+    <script>
+        document.getElementById('tituloMotivos').addEventListener('click', function() {
+            var lista = document.getElementById('listaMotivos');
+            lista.classList.add('visible');
+            this.style.cursor = 'default';
+        });
+    </script>
+
+</body>
+</html>
